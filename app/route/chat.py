@@ -16,3 +16,7 @@ def chat_stream(request: ChatRequest):
         chat_service.chat_stream(request),
         media_type="text/event-stream"
     )
+
+@router.get("/chat/all")
+def all_chat():
+    return chat_service.all_chat()

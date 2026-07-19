@@ -32,3 +32,21 @@ def save_messages(session_id: str, messages):
 def delete_messages(session_id: str):
     key = f"chat:{session_id}"
     redis_client.delete(key)
+
+
+def save_chat_title(session_id: str, title: str):
+    key = f"chat:title:{session_id}"
+    redis_client.set(key, title)
+
+
+def get_chat_title(session_id: str):
+    key = f"chat:title:{session_id}"
+    return redis_client.get(key)
+
+
+def save_session_id(session_id: str):
+    redis_client.sadd("chat:sessions", session_id)
+
+
+def get_all_sessions():
+    return list(redis_client.smembers("chat:sessions"))
